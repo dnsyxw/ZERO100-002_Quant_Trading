@@ -283,3 +283,7 @@ for _p in (_PROJ / "pylibs", _PROJ / "common", ROOT):
 5. 与之配套的**防线**：`quant_usa.strategy.build_schedule` 在"目标权重全为 0"时
    **必须抛异常**并说清是哪条卡住的（`min_stocks_in` 过大 / 股票池过严 / 因子名拼错），
    绝不允许"回测跑通但一股没买"这种失败模式再出现。
+
+### 按功能选择测试
+
+一键测试、`python tools/run_tests.py` 和项目根的 pytest 默认运行登记的 B/C。原有风控断言全部保留。日常选择支持已有 pytest 参数；`--features` 列出开发侧 A 功能。首次新增、专门修改、B/C 报错定位并修复时分别通过 `--feature 功能ID --reason new|changed|bc-fix` 跑目标完整 A，多功能重复传 `--feature`。鹰眼独立验收新功能。新用例须登记至 `tools/test-catalog.json`，C 须有发生率严格低于 0.1% 的依据。

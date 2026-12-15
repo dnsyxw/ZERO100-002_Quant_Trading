@@ -9,11 +9,39 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
+import pytest
 from pathlib import Path
 
 #: common/tests/futu/test_stdio_e2e.py -> [0]=futu, [1]=tests, [2]=common, [3]=仓库根
 ROOT = Path(__file__).resolve().parents[3]
 SERVER = ROOT / "mcp" / "futu_server.py"
+
+
+@pytest.fixture(autouse=True)
+def workspace_test_files(monkeypatch, request):
+    """Each test owns one workspace directory; retain small diagnostic text only."""
+    base = ROOT / "work" / "test-tmp"
+    base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="futu-stdio-", dir=base) as directory:
+        folder = Path(directory)
+        monkeypatch.setattr(tempfile, "tempdir", directory)
+        for key in ("TEMP", "TMP", "TMPDIR"):
+            monkeypatch.setenv(key, directory)
+        try:
+            yield folder
+        finally:
+            evidence = ROOT / "work" / "test-evidence" / folder.name
+            evidence.mkdir(parents=True, exist_ok=True)
+            logs = {}
+            for file in folder.rglob("*"):
+                if file.is_file() and file.suffix in (".txt", ".jsonl", ".json"):
+                    with file.open("r", encoding="utf8", errors="replace") as stream:
+                        logs[str(file.relative_to(folder))] = stream.read(20000)
+            (evidence / "diagnostics.json").write_text(json.dumps({
+                "test": request.node.nodeid, "temporary": directory,
+                "log_limit_characters_per_file": 20000, "logs": logs
+            }, ensure_ascii=False, indent=2), encoding="utf8")
 
 
 def run_server(requests: list[dict], timeout: int = 120, extra_conf: dict | None = None) -> list[dict]:
@@ -41,7 +69,16 @@ def run_server(requests: list[dict], timeout: int = 120, extra_conf: dict | None
     with inp.open("r", encoding="utf-8") as fi, outp.open("w", encoding="utf-8") as fo, \
             errp.open("w", encoding="utf-8") as fe:
         proc = subprocess.Popen(argv, stdin=fi, stdout=fo, stderr=fe, cwd=str(ROOT), env=env)
-        code = proc.wait(timeout=timeout)
+        try:
+            code = proc.wait(timeout=timeout)
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
     assert code == 0, f"服务退出码 {code}; stderr={errp.read_text(encoding='utf-8')[-2000:]}"
 
     raw = outp.read_text(encoding="utf-8")

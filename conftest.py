@@ -24,3 +24,5 @@ for _p in (REPO_ROOT / "pylibs", REPO_ROOT / "common", REPO_ROOT / "stock_market
            REPO_ROOT / "stock_market_GLOBAL", REPO_ROOT):
     if _p.is_dir() and str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+
+pytest_plugins = ["test_policy"]

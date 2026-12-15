@@ -1,0 +1,745 @@
+{
+  "tools/tests/test_git_sync.py": {
+    "A": [
+      "Test常量::test_分支与仓库地址写死且正确",
+      "Test常量::test_仓库根定位到项目根目录",
+      "Test输出采集兜底::test_中文文件名不被转义",
+      "TestCLI::test_非法动作被argparse拒绝"
+    ],
+    "B": [
+      "TestStatus只读::test_status不产生任何写操作",
+      "TestStatus只读::test_连不上远端时仍能报出状态",
+      "Test推送拒绝危险路径::test_远端有新提交时拒绝推送",
+      "Test推送拒绝危险路径::test_连不上远端时拒绝推送",
+      "Test推送拒绝危险路径::test_没有任何改动时不提交",
+      "Test推送拒绝危险路径::test_无改动但领先时只推送不新提交",
+      "Test推送正常路径::test_有改动时先提交再推送",
+      "Test推送正常路径::test_未确认时不提交也不推送",
+      "Test拉取::test_本地有未提交改动时拒绝拉取",
+      "Test拉取::test_已是最新时不拉取",
+      "Test拉取::test_落后时快进拉取",
+      "Test输出采集兜底::test_管道被禁时退回临时文件",
+      "TestCLI::test_status动作可跑通",
+      "TestCLI::test_push动作可跑通"
+    ]
+  },
+  "tools/tests/test_launcher.py": {
+    "A": [
+      "TestTaskRegistry::test_key_唯一",
+      "TestTaskRegistry::test_每个任务都有标题与说明",
+      "TestTaskRegistry::test_脚本都存在",
+      "TestTaskRegistry::test_需要输入的任务带提示",
+      "TestTaskRegistry::test_富途任务齐全",
+      "TestTaskRegistry::test_港股任务齐全",
+      "TestTaskRegistry::test_美股任务齐全",
+      "TestTaskRegistry::test_三个市场各有完整任务组",
+      "TestGeneratedLaunchers::test_根菜单存在",
+      "TestGeneratedLaunchers::test_任务启动器数量对得上",
+      "TestGeneratedLaunchers::test_根菜单不引用中文路径",
+      "TestGeneratedLaunchers::test_内容纯ASCII",
+      "TestGeneratedLaunchers::test_不含chcp",
+      "TestGeneratedLaunchers::test_无BOM且CRLF",
+      "Test程序隔离::test_目录结构齐全",
+      "Test程序隔离::test_市场程序互不import",
+      "Test程序隔离::test_共享层不反向依赖任何程序",
+      "Test程序隔离::test_三个程序各有独立的脚本与测试",
+      "Test程序隔离::test_每个市场的数据缓存各在自己目录下",
+      "Test程序隔离::test_每个市场的config目录独立"
+    ],
+    "B": [
+      "TestGeneratedLaunchers::test_每个任务启动器引用了真实任务",
+      "TestGeneratedLaunchers::test_任务启动器与注册表一一对应",
+      "TestLauncherCLI::test_list_可运行",
+      "TestLauncherCLI::test_未知任务报错",
+      "TestLauncherCLI::test_make_launcher_list_可运行",
+      "Test程序隔离::test_USA配置文件可被本程序加载"
+    ]
+  },
+  "common/tests/futu/test_codes.py": {
+    "A": [
+      "TestToFutu::test_六位数字按前缀推断市场",
+      "TestToFutu::test_带后缀优先用后缀",
+      "TestToFutu::test_已是富途格式幂等",
+      "TestToFutu::test_港股补零",
+      "TestToFutu::test_美股需要市场",
+      "TestToFutu::test_空值报错",
+      "TestToFutu::test_无法识别的市场前缀",
+      "TestFromFutu::test_回到内部格式",
+      "TestFromFutu::test_往返一致",
+      "TestSplitAndMarket::test_拆分",
+      "TestSplitAndMarket::test_非法代码",
+      "TestSplitAndMarket::test_市场名规范化",
+      "TestMarketOf::test_前缀优先",
+      "TestMarketOf::test_推断不出来才用默认",
+      "TestMarketOf::test_带后缀的本地格式",
+      "TestTradeDateMarket::test_归一",
+      "TestTradeDateMarket::test_空值默认CN"
+    ],
+    "B": []
+  },
+  "common/tests/futu/test_config.py": {
+    "A": [
+      "TestDefaults::test_缺省配置可用",
+      "TestDefaults::test_仓库默认配置文件合法",
+      "TestDefaults::test_市场前缀映射",
+      "TestLoad::test_下划线键视为注释",
+      "TestLoad::test_未知字段报错",
+      "TestLoad::test_非法JSON报错",
+      "TestLoad::test_环境变量覆盖",
+      "TestLoad::test_空环境变量不覆盖",
+      "TestLoad::test_环境变量类型错误",
+      "TestLoad::test_缺失文件回退默认",
+      "TestValidation::test_端口越界",
+      "TestValidation::test_交易环境非法",
+      "TestValidation::test_风控阈值越界",
+      "TestValidation::test_is_simulate",
+      "TestPathsAndRedaction::test_相对路径解析到仓库根",
+      "TestPathsAndRedaction::test_绝对路径原样返回",
+      "TestPathsAndRedaction::test_redacted_列出待提供凭据且不含密码"
+    ],
+    "B": []
+  },
+  "common/tests/futu/test_futu_tools.py": {
+    "A": [
+      "TestRegistration::test_工具数量与命名",
+      "TestRegistration::test_关键工具都在",
+      "TestRegistration::test_不提供交易解锁工具",
+      "TestRegistration::test_每个工具都有描述",
+      "TestRegistration::test_schema_落在DSH支持子集内",
+      "TestRegistration::test_每个属性都写了描述",
+      "TestTradeGates::test_默认不提供真实交易工具解锁",
+      "TestTradeGates::test_非法_side_参数报错",
+      "TestTradeGates::test_缺必填参数",
+      "TestTradeLayerGuards::test_resolve_env_拒绝实盘",
+      "TestTradeLayerGuards::test_resolve_env_非法值",
+      "TestTradeLayerGuards::test_实盘下单需_confirmed",
+      "TestTradeLayerGuards::test_限价单必须给价",
+      "TestTradeLayerGuards::test_数量必须为正",
+      "TestTradeLayerGuards::test_备注不能超过64字节",
+      "TestErrorMapping::test_配置工具列出待提供凭据",
+      "TestErrorMapping::test_异常链完整",
+      "TestFramePayload::test_截断到_max_rows",
+      "TestFramePayload::test_未截断标记",
+      "TestFramePayload::test_空数据",
+      "TestFramePayload::test_NaN_转_None_可序列化",
+      "TestPlainAndRecords::test_plain_标量",
+      "TestPlainAndRecords::test_plain_时间戳",
+      "TestPlainAndRecords::test_plain_numpy标量",
+      "TestPlainAndRecords::test_plain_nan",
+      "TestPlainAndRecords::test_records_各种入参"
+    ],
+    "B": [
+      "TestTradeGates::test_实盘下单被默认拒绝",
+      "TestTradeGates::test_实盘撤单被默认拒绝",
+      "TestErrorMapping::test_连不上_openD_给出可执行提示",
+      "TestErrorMapping::test_health_报告未连接但不报错"
+    ]
+  },
+  "common/tests/futu/test_gateway.py": {
+    "A": [
+      "TestResolveAccId::test_按市场取固定账户",
+      "TestResolveAccId::test_acc_id_覆盖_市场映射",
+      "TestResolveAccId::test_未配置的市场不误用其它市场账户",
+      "TestOfflineHint::test_提示包含可执行步骤"
+    ],
+    "B": [
+      "TestTradeContextNoDeadlock::test_首次调用不会等到超时",
+      "TestTradeContextNoDeadlock::test_并发调用同一上下文",
+      "TestTradeContextNoDeadlock::test_构造失败时给出可读错误而不是卡死",
+      "TestTradeContextNoDeadlock::test_端口不通时直接报离线提示",
+      "TestPerMarketTradeContext::test_不同市场各建一个上下文",
+      "TestPerMarketTradeContext::test_市场别名归一到同一上下文",
+      "TestPerMarketTradeContext::test_市场间互不影响",
+      "TestQuoteContext::test_端口不通时直接报离线提示",
+      "TestQuoteContext::test_close_可重复调用"
+    ]
+  },
+  "common/tests/futu/test_mcp_stdio.py": {
+    "A": [
+      "TestInitialize::test_回显受支持的协议版本",
+      "TestInitialize::test_未知版本回退默认",
+      "TestInitialize::test_声明工具能力与说明",
+      "TestInitialize::test_无说明时不带instructions",
+      "TestToolList::test_按注册顺序返回",
+      "TestToolList::test_重复注册报错",
+      "TestToolCall::test_成功返回文本与结构化内容",
+      "TestToolCall::test_缺参返回_isError",
+      "TestToolCall::test_业务拒绝返回_isError",
+      "TestToolCall::test_未捕获异常也返回_isError_而非崩服务",
+      "TestToolCall::test_未知工具是协议错误",
+      "TestToolCall::test_arguments_非对象时按空处理",
+      "TestNotificationsAndErrors::test_通知不返回响应",
+      "TestNotificationsAndErrors::test_ping",
+      "TestNotificationsAndErrors::test_未知方法",
+      "TestNotificationsAndErrors::test_非JSONRPC报文",
+      "TestNotificationsAndErrors::test_非对象报文",
+      "TestHelpers::test_missing_required",
+      "TestHelpers::test_tool_ok_字符串直接作为文本",
+      "TestHelpers::test_tool_error",
+      "TestStrictJson::test_NaN_与_Inf_变成_null",
+      "TestStrictJson::test_numpy_标量转原生",
+      "TestStrictJson::test_不可序列化对象转字符串",
+      "TestStrictJson::test_写出的一行是严格JSON"
+    ],
+    "B": [
+      "TestStdioLoop::test_换行分隔收发",
+      "TestStdioLoop::test_非法JSON回错误而不是崩溃"
+    ]
+  },
+  "common/tests/futu/test_safe_trade.py": {
+    "A": [
+      "test_传实盘环境直接拒绝",
+      "test_不指定acc_id直接拒绝",
+      "test_空订单报错"
+    ],
+    "B": [
+      "test_目标账户本身是实盘时拒绝",
+      "test_place_batch_拒绝非模拟盘参数",
+      "test_账户不在该市场时拒绝",
+      "test_市场不匹配时拒绝",
+      "test_非ACTIVE账户拒绝",
+      "test_账户指纹不匹配时拒绝",
+      "test_账户指纹匹配时通过并留证",
+      "test_超过可用现金时拒绝",
+      "test_现金缓冲被计入",
+      "test_恰好用满现金时通过",
+      "test_一分钱超限也拒绝",
+      "test_批量下单成功时逐笔留痕",
+      "test_单笔失败不中断整批"
+    ]
+  },
+  "common/tests/futu/test_stdio_e2e.py": {
+    "A": [],
+    "B": [
+      "TestStdioEndToEnd::test_握手与工具发现",
+      "TestStdioEndToEnd::test_stdout_不含非协议输出",
+      "TestStdioEndToEnd::test_health_在无_openD_时给出提示而非崩溃",
+      "TestStdioEndToEnd::test_真连上_openD_时_health_报告已连接",
+      "TestStdioEndToEnd::test_实盘闸门在子进程里同样生效",
+      "test_selftest_子命令通过",
+      "test_list_tools_子命令可用"
+    ]
+  },
+  "common/tests/test_metrics.py": {
+    "A": [
+      "TestTotalReturn::test_simple_gain",
+      "TestTotalReturn::test_loss",
+      "TestTotalReturn::test_na_dropped",
+      "TestTotalReturn::test_empty_raises",
+      "TestMaxDrawdown::test_single_drawdown",
+      "TestMaxDrawdown::test_no_drawdown",
+      "TestMaxDrawdown::test_multiple_peaks_takes_worst",
+      "TestMaxDrawdown::test_drawdown_series_values_negative",
+      "TestAnnualizedReturn::test_one_year_daily_matches_total",
+      "TestAnnualizedReturn::test_half_year_annualizes",
+      "TestVolatilityAndSharpe::test_volatility_scales_with_sqrt",
+      "TestVolatilityAndSharpe::test_sharpe_known_constant_returns",
+      "TestVolatilityAndSharpe::test_sharpe_positive_for_up_returns",
+      "TestVolatilityAndSharpe::test_calmar"
+    ],
+    "B": []
+  },
+  "common/tests/test_preprocess.py": {
+    "A": [
+      "TestMadWinsorize::test_outlier_capped",
+      "TestMadWinsorize::test_nan_preserved",
+      "TestZscore::test_row_standardized",
+      "TestZscore::test_constant_row_zero",
+      "TestZscore::test_no_leakage_across_rows",
+      "TestRankNormalize::test_range"
+    ],
+    "B": [
+      "TestClean::test_clean_pipeline",
+      "TestClean::test_clean_rank_method"
+    ]
+  },
+  "common/tests/test_scoring.py": {
+    "A": [
+      "TestCompositeScore::test_positive_weights_like_high",
+      "TestCompositeScore::test_negative_weight_flips",
+      "TestCompositeScore::test_missing_factor_skipped",
+      "TestCompositeScore::test_no_factors_raises",
+      "TestSelectTopN::test_top1",
+      "TestSelectTopN::test_top2_equal_weight",
+      "TestSelectTopN::test_zero_n",
+      "TestSelectTopN::test_nan_excluded"
+    ],
+    "B": []
+  },
+  "stock_market_A/tests/autotrade/test_autotrade.py": {
+    "A": [
+      "TestGenerateOrders::test_buy_new_positions",
+      "TestGenerateOrders::test_sell_reduced_position",
+      "TestGenerateOrders::test_lot_rounding",
+      "TestPaperAccount::test_buy_insufficient_cash_rejected",
+      "TestRiskManager::test_banned_code",
+      "TestRiskManager::test_single_buy_cap",
+      "TestRiskManager::test_drawdown_circuit",
+      "TestRiskManager::test_sell_always_allowed"
+    ],
+    "B": [
+      "TestPaperAccount::test_buy_sell_flow",
+      "TestPaperAccount::test_roundtrip_save_load"
+    ]
+  },
+  "stock_market_A/tests/factors/test_price_factors.py": {
+    "A": [
+      "TestRetOverWindow::test_simple_ret",
+      "TestRetOverWindow::test_skip_latest",
+      "TestRetOverWindow::test_na_early",
+      "TestOtherFactors::test_log_float_mcap_formula",
+      "TestOtherFactors::test_log_float_mcap_zero_turn_nan",
+      "TestOtherFactors::test_avg_turnover_window",
+      "TestOtherFactors::test_return_volatility",
+      "TestOtherFactors::test_log_avg_amount"
+    ],
+    "B": []
+  },
+  "stock_market_A/tests/strategy/test_builder.py": {
+    "A": [
+      "TestMonthEndDates::test_monthly_last",
+      "TestPerStockFrame::test_basic",
+      "TestPerStockFrame::test_suspended_day_has_no_data",
+      "TestPerStockFrame::test_missing_decision_no_row"
+    ],
+    "B": [
+      "TestBuildSchedule::test_schedule_sums_to_one_and_respects_topN",
+      "TestBuildSchedule::test_gate_off_zeroes"
+    ]
+  },
+  "stock_market_A/tests/strategy/test_timing.py": {
+    "A": [
+      "TestMaRegime::test_uptrend_on_downtrend_off",
+      "TestMaRegime::test_crossing_behaviour",
+      "TestMaRegime::test_warmup_means_risk_off",
+      "TestGates::test_trend_gate",
+      "TestGates::test_no_timing_always_true"
+    ],
+    "B": []
+  },
+  "stock_market_A/tests/strategy/test_universe.py": {
+    "A": [
+      "TestPercentileBand::test_band",
+      "TestUniverseFilter::test_default_filters_bluechips_and_micro",
+      "TestUniverseFilter::test_exclude_st",
+      "TestUniverseFilter::test_exclude_no_data",
+      "TestUniverseFilter::test_age_filter",
+      "TestUniverseFilter::test_liquidity_filter"
+    ],
+    "B": []
+  },
+  "stock_market_A/tests/strategy/test_vol_scale.py": {
+    "A": [
+      "TestApplyVolScale::test_disabled_returns_same",
+      "TestApplyVolScale::test_low_vol_no_scale",
+      "TestApplyVolScale::test_high_vol_scales_down",
+      "TestApplyVolScale::test_no_lookahead_last_ret_only"
+    ],
+    "B": []
+  },
+  "stock_market_A/tests/test_engine.py": {
+    "A": [
+      "TestCosts::test_cost_model_exact",
+      "TestValidation::test_weights_over_one_raises",
+      "TestValidation::test_decision_off_calendar_raises",
+      "TestValidation::test_empty_schedule_raises"
+    ],
+    "B": [
+      "TestBuyAndHold::test_single_stock_full_weight",
+      "TestBuyAndHold::test_partial_weight_keeps_cash",
+      "TestBuyAndHold::test_lot_rounding_residual_cash",
+      "TestRebalanceAndLag::test_switch_uses_next_day_fill",
+      "TestRebalanceAndLag::test_decision_same_day_not_filled",
+      "TestTradability::test_buy_blocked_then_retried",
+      "TestTradability::test_buy_blocked_beyond_window_abandoned",
+      "TestTradability::test_sell_blocked_keeps_position_until_unlocked",
+      "TestCosts::test_zero_vs_costed_nav"
+    ]
+  },
+  "stock_market_HK/tests/test_codes.py": {
+    "A": [
+      "TestCodeNormalization::test_任意写法归一",
+      "TestCodeNormalization::test_保留前导零",
+      "TestCodeNormalization::test_非法输入报错",
+      "TestCodeNormalization::test_各源符号格式",
+      "TestBoard::test_GEM判定",
+      "TestSuffixes::test_人民币柜台剔除",
+      "TestSuffixes::test_合订证券剔除",
+      "TestSuffixes::test_同股不同权与生物科技保留",
+      "TestSuffixes::test_后缀组合解析",
+      "TestSuffixes::test_GEM默认剔除但可放行",
+      "TestSuffixes::test_明显非个股剔除",
+      "TestLotSize::test_正常值原样返回",
+      "TestLotSize::test_缺失与非正走兜底",
+      "TestLotSize::test_过小值抬到下限",
+      "TestLotSize::test_兜底偏保守"
+    ],
+    "B": []
+  },
+  "stock_market_HK/tests/test_costs.py": {
+    "A": [
+      "TestStampDuty::test_双边征收",
+      "TestStampDuty::test_向上取整到1港元",
+      "TestStampDuty::test_小额交易相对成本被放大",
+      "TestStampDuty::test_零额不收费",
+      "TestStampDuty::test_默认税率是0_1pct",
+      "TestSettlementFee::test_有下限",
+      "TestSettlementFee::test_有上限",
+      "TestSettlementFee::test_区间内按额",
+      "TestCommission::test_最低佣金",
+      "TestCommission::test_最低佣金可关闭",
+      "TestTotalAndSymmetry::test_买卖同费率",
+      "TestTotalAndSymmetry::test_单边费率量级合理",
+      "TestTotalAndSymmetry::test_往返成本率非线性",
+      "TestTotalAndSymmetry::test_往返约等于两倍单边_大额时",
+      "TestScaling::test_成本压力测试放大比例项",
+      "TestScaling::test_as_dict_可序列化"
+    ],
+    "B": []
+  },
+  "stock_market_HK/tests/test_engine.py": {
+    "A": [
+      "TestTimingAndAccounting::test_权重合计超过1报错",
+      "TestTimingAndAccounting::test_决策日不在日历报错",
+      "TestMetadata::test_空日程报错"
+    ],
+    "B": [
+      "TestLotSize::test_整手取整",
+      "TestLotSize::test_不同股票不同lot",
+      "TestLotSize::test_资金不足一手则不买",
+      "TestLotSize::test_缺失lot用默认值",
+      "TestTradability::test_停牌不可成交",
+      "TestTradability::test_持续停牌则放弃",
+      "TestTimingAndAccounting::test_次一交易日成交",
+      "TestTimingAndAccounting::test_满仓后净值跟随价格",
+      "TestTimingAndAccounting::test_先卖后买释放现金",
+      "TestTimingAndAccounting::test_清仓后净值不含持仓",
+      "TestMetadata::test_engine_cfg_记录价格口径与lot模式",
+      "TestMetadata::test_交易明细列齐全",
+      "TestNoLookAhead::test_决策日价格变化不影响当日成交价"
+    ]
+  },
+  "stock_market_HK/tests/test_panels_cache.py": {
+    "A": [
+      "TestCodesInRangeCache::test_返回升序且无重复",
+      "TestCodesInRangeCache::test_区间收窄结果不增加",
+      "TestCodesInRangeCache::test_磁盘缓存指纹可算"
+    ],
+    "B": [
+      "TestCodesInRangeCache::test_重复调用结果一致",
+      "TestCodesInRangeCache::test_返回副本而非缓存本体"
+    ]
+  },
+  "stock_market_HK/tests/test_timing_strategy.py": {
+    "A": [
+      "TestMaRegime::test_上穿均线后为真",
+      "TestMaRegime::test_恰好等于均线判为离场",
+      "TestMaRegime::test_窗口不足时为假",
+      "TestVolScale::test_只降不升",
+      "TestVolScale::test_高波动降仓",
+      "TestVolScale::test_关闭时恒为1",
+      "TestVolScale::test_无前视",
+      "TestDrawdownBreaker::test_深回撤时关闭",
+      "TestDrawdownBreaker::test_浅回撤时保持开启",
+      "TestDrawdownBreaker::test_预热期不熔断",
+      "TestDrawdownBreaker::test_关闭时恒为真",
+      "TestDrawdownBreaker::test_用滚动高点而非全历史高点",
+      "TestDrawdownBreaker::test_滚动高点让旧顶失效",
+      "TestDrawdownBreaker::test_滚动高点让旧顶失效",
+      "TestCombineAndTiming::test_逻辑与",
+      "TestCombineAndTiming::test_空输入返回全真",
+      "TestCombineAndTiming::test_HKTiming_合成",
+      "TestCombineAndTiming::test_不择时时全真",
+      "TestMonthEndDates::test_取每月最后交易日",
+      "TestMonthEndDates::test_空区间",
+      "TestDailyGate::test_off_scale降险而非清仓",
+      "TestDailyGate::test_全程持仓时原样返回",
+      "TestDailyGate::test_不越出决策日区间",
+      "TestApplyVolScale::test_按行缩放",
+      "TestApplyVolScale::test_满仓低波动不越过1",
+      "TestApplyVolScale::test_高波动时降仓",
+      "TestApplyVolScale::test_关闭时原样",
+      "TestPoolEqualWeight::test_等权覆盖整个可投池",
+      "TestPoolEqualWeight::test_不需要任何因子",
+      "TestPoolEqualWeight::test_可投标的过少则空仓",
+      "TestPoolEqualWeight::test_序列化往返",
+      "TestPoolEqualWeight::test_默认关闭"
+    ],
+    "B": [
+      "TestDailyGate::test_离场翻转追加清仓行",
+      "TestDailyGate::test_重新进场追加最近目标",
+      "TestPoolEqualWeight::test_择时闸门离场时清仓"
+    ]
+  },
+  "stock_market_HK/tests/test_universe_factors.py": {
+    "A": [
+      "TestUniverseMask::test_全合格通过",
+      "TestUniverseMask::test_仙股被剔除",
+      "TestUniverseMask::test_默认价格下限是1港元",
+      "TestUniverseMask::test_无成交被剔除",
+      "TestUniverseMask::test_次新被剔除",
+      "TestUniverseMask::test_低流动性被剔除",
+      "TestUniverseMask::test_长期无成交壳股被剔除",
+      "TestUniverseMask::test_GEM默认剔除且可开关",
+      "TestUniverseMask::test_手工黑名单",
+      "TestUniverseMask::test_缺失值一律判为不合格",
+      "TestUniverseMask::test_describe_覆盖关键项",
+      "TestFactorFrame::test_输出列齐全",
+      "TestFactorFrame::test_反转因子方向正确",
+      "TestFactorFrame::test_波动率为年化",
+      "TestFactorFrame::test_无前视_截断未来数据不改变结果",
+      "TestFactorFrame::test_has_data_用近5日窗口",
+      "TestFactorFrame::test_age_days_取上市日期与首行中更早者",
+      "TestFactorFrame::test_停牌缺口不产生NaN"
+    ],
+    "B": []
+  },
+  "stock_market_USA/tests/test_adjust.py": {
+    "A": [
+      "Test正向拆股::test_检出1拆7",
+      "Test正向拆股::test_检出1拆10",
+      "Test正向拆股::test_最新日复权价等于真实价",
+      "Test反向拆股::test_检出8合1",
+      "Test真实崩盘不被误判::test_崩盘不被判为拆股",
+      "Test真实崩盘不被误判::test_FRC真实OHLC不被判为拆股",
+      "Test真实崩盘不被误判::test_已知局限_open恰为前收一半时无法区分",
+      "Test真实崩盘不被误判::test_跌幅未达阈值不参与判定",
+      "Test真实崩盘不被误判::test_容差与阈值是标定过的常数",
+      "Test成交额不变量::test_dollar_volume在拆股前后不变",
+      "Test成交额不变量::test_股数与价格同向调整",
+      "Test无拆股与边界::test_普通序列无检测",
+      "Test无拆股与边界::test_复权对无事件序列是恒等",
+      "Test无拆股与边界::test_空表与单行不报错",
+      "Test无拆股与边界::test_缺少open列时不检测",
+      "Test无拆股与边界::test_因子序列长度为1",
+      "Test质量标记::test_ca_k记录了拆股日",
+      "Test质量标记::test_正常波动与真实崩盘都不触发告警",
+      "Test质量标记::test_ca_k只标在拆股日",
+      "Test质量标记::test_输出列符合store_schema",
+      "Test交叉校验::test_与事件表比对",
+      "Test交叉校验::test_空输入"
+    ],
+    "B": [
+      "Test正向拆股::test_复权后跳变被抹平",
+      "Test正向拆股::test_多次拆股累乘",
+      "Test反向拆股::test_反向拆股复权后连续"
+    ]
+  },
+  "stock_market_USA/tests/test_codes.py": {
+    "A": [
+      "Test代码转换::test_规范代码",
+      "Test代码转换::test_新浪symbol保留点号",
+      "Test代码转换::test_新浪行情symbol用美元号",
+      "Test代码转换::test_yahoo符号用连字符",
+      "Test代码转换::test_往返一致",
+      "Test代码转换::test_非法代码报错",
+      "Test类别后缀::test_类别后缀",
+      "Test类别后缀::test_优先股",
+      "Test类别后缀::test_权证",
+      "Test类别后缀::test_配股权与WI",
+      "Test类别后缀::test_SPAC单位与普通股",
+      "Test普通股判定::test_普通股通过",
+      "Test普通股判定::test_非普通股被拒",
+      "Test普通股判定::test_纯数字与超长被拒",
+      "Test普通股判定::test_OTC粉单被拒",
+      "Test普通股判定::test_名称关键词被拒",
+      "Test普通股判定::test_空名称不影响代码判定"
+    ],
+    "B": []
+  },
+  "stock_market_USA/tests/test_costs.py": {
+    "A": [
+      "Test费率结构::test_无印花税",
+      "Test费率结构::test_买入不收SEC规费与TAF",
+      "Test费率结构::test_卖出侧规费按金额与股数分别计算",
+      "Test费率结构::test_TAF有单笔上限",
+      "Test费率结构::test_低价股按股数费用反超按金额费用",
+      "Test最低佣金::test_最低佣金是小额订单的主成本",
+      "Test最低佣金::test_最低佣金按笔托底",
+      "Test最低佣金::test_零佣金券商设为0时无最低佣金",
+      "Test最低佣金::test_单笔费用随金额单调不降",
+      "Test压力测试::test_scaled放大全部可变费率",
+      "Test压力测试::test_放大后成本严格更高",
+      "Test压力测试::test_往返费率高于两倍单边",
+      "Test边界::test_零与负金额返回0",
+      "Test边界::test_as_dict列齐全",
+      "Test边界::test_默认成本是保守取值"
+    ],
+    "B": []
+  },
+  "stock_market_USA/tests/test_engine.py": {
+    "A": [
+      "Test无整手约束::test_目标与价格面板无交集时报错",
+      "Test记账与成交时点::test_权重合计超过1报错",
+      "Test记账与成交时点::test_决策日不在日历报错",
+      "Test记账与成交时点::test_空日程报错",
+      "Test记账与成交时点::test_空价格面板报错",
+      "Test元数据::test_价格索引必须日频且无重复"
+    ],
+    "B": [
+      "Test无整手约束::test_每手一股",
+      "Test无整手约束::test_奇数股可成交",
+      "Test无整手约束::test_高价股也能建仓",
+      "Test可成交性::test_停牌不可成交并顺延",
+      "Test可成交性::test_持续停牌则放弃",
+      "Test可成交性::test_单日暴跌完整进入净值",
+      "Test记账与成交时点::test_次一交易日成交",
+      "Test记账与成交时点::test_满仓后净值跟随价格",
+      "Test记账与成交时点::test_先卖后买释放现金",
+      "Test记账与成交时点::test_清仓后净值不含持仓",
+      "Test成本入账::test_买入成本体现为现金减少",
+      "Test成本入账::test_卖出成本高于买入成本",
+      "Test成本入账::test_逐笔成本为正且带明细",
+      "Test成本入账::test_最低佣金不会让现金变负",
+      "Test元数据::test_engine_cfg记录口径",
+      "TestNoLookAhead::test_成交价取自决策日之后"
+    ]
+  },
+  "stock_market_USA/tests/test_timing_strategy.py": {
+    "A": [
+      "Test均线闸门::test_上穿为持仓",
+      "Test均线闸门::test_预热期为False",
+      "Test均线闸门::test_窗口为0时关闭",
+      "Test回撤熔断::test_回撤超阈值即离场",
+      "Test回撤熔断::test_预热期不熔断",
+      "Test回撤熔断::test_用滚动高点而非全历史高点",
+      "Test回撤熔断::test_关闭时恒为True",
+      "Test波动率目标::test_只降不升",
+      "Test波动率目标::test_高波动降仓",
+      "Test波动率目标::test_关闭时恒为1",
+      "Test择时组合::test_多层取逻辑与",
+      "Test择时组合::test_空输入返回全True",
+      "Test择时组合::test_序列化往返",
+      "Test择时组合::test_默认均线是200",
+      "Test日程构建::test_全空日程必须报错",
+      "Test日程构建::test_可投不足min_stocks_in时报错信息含数量",
+      "Test日程构建::test_单票权重上限",
+      "Test日程构建::test_上限与持仓数矛盾时提前报错",
+      "Test日程构建::test_空因子矩阵报错",
+      "Test日程构建::test_verbose打印跳过统计",
+      "Test权重上限::test_超出部分回填",
+      "Test权重上限::test_全部触顶时保留现金",
+      "Test权重上限::test_可容纳时收敛到满仓",
+      "Test权重上限::test_cap为0时原样返回",
+      "Test日频闸门::test_off_scale保留部分仓位",
+      "Test日频闸门::test_全程持仓时不追加行",
+      "Test日频闸门::test_空regime原样返回",
+      "Test波动率缩放::test_缩放过的不超过1",
+      "Test波动率缩放::test_关闭时原样返回",
+      "Test波动率缩放::test_空日程原样返回",
+      "Test无前视::test_波动率缩放只用过去数据",
+      "Test无前视::test_均线只用过去数据",
+      "Test月末决策日::test_取每月最后一个交易日",
+      "Test月末决策日::test_空区间返回空",
+      "Test配置序列化::test_往返一致",
+      "Test配置序列化::test_市场标记为US",
+      "Test配置序列化::test_零权重因子被剔除",
+      "Test面板常量::test_默认择时指数是标普500",
+      "Test面板常量::test_指数别名归一",
+      "Test面板常量::test_指数清单含六个"
+    ],
+    "B": [
+      "Test日程构建::test_正常构建等权TopN",
+      "Test日程构建::test_闸门关闭时该行为空仓",
+      "Test日频闸门::test_翻转日追加空仓行",
+      "Test日频闸门::test_重新进场恢复目标",
+      "Test配置序列化::test_保存与读取"
+    ]
+  },
+  "stock_market_USA/tests/test_universe_factors.py": {
+    "A": [
+      "Test股票池过滤::test_默认全部通过",
+      "Test股票池过滤::test_单条不合格即被剔除",
+      "Test股票池过滤::test_OTC被剔除",
+      "Test股票池过滤::test_缺market列时不误杀",
+      "Test股票池过滤::test_市值上下限",
+      "Test股票池过滤::test_市值缺失不因该条被剔",
+      "Test股票池过滤::test_黑名单",
+      "Test股票池过滤::test_NaN状态被判为不可投",
+      "Test股票池过滤::test_序列化往返",
+      "Test股票池过滤::test_describe包含关键阈值",
+      "Test因子权重先验::test_方向与文献一致",
+      "Test因子权重先验::test_先验权重覆盖全部因子",
+      "Test因子矩阵方向::test_动量与反转的符号相反",
+      "Test因子矩阵方向::test_低波因子量级",
+      "Test因子矩阵方向::test_MAX因子抓到最大单日涨幅",
+      "Test因子矩阵方向::test_成交额因子与流动性同向",
+      "Test因子矩阵方向::test_换手率需要股本",
+      "Test因子矩阵方向::test_has_data用近5日口径",
+      "Test因子矩阵方向::test_停牌股被判has_data为假",
+      "Test因子矩阵方向::test_未上市时因子全NaN",
+      "Test因子矩阵方向::test_输出列完整",
+      "Test因子矩阵方向::test_市场收益长度不同也能算IVOL",
+      "Test滚动IVOL::test_闭式解与逐窗回归一致",
+      "Test滚动IVOL::test_纯市场因子残差接近0",
+      "Test滚动IVOL::test_样本不足返回NaN",
+      "Test市场相对因子::test_相对口径剔除市场成分",
+      "Test市场相对因子::test_空指数收益原样返回",
+      "Test市场相对因子::test_缺对应因子时安全跳过"
+    ],
+    "B": []
+  },
+  "stock_market_GLOBAL/tests/test_allocate.py": {
+    "A": [
+      "test_全部资产无信号时返回全零",
+      "test_尚未上市的资产权重严格为零且不产生NaN",
+      "test_只有一个资产可用时不报错",
+      "test_全部为NaN时返回全零而不是抛异常",
+      "test_总仓位不超过上限",
+      "test_单资产不超过权重上限",
+      "test_默认不允许做空",
+      "test_风险平价让各资产风险贡献相等",
+      "test_波动率目标可被关闭",
+      "test_类别上限生效",
+      "test_ewma协方差对未上市资产不产生NaN"
+    ],
+    "B": []
+  },
+  "stock_market_GLOBAL/tests/test_config.py": {
+    "A": [
+      "test_默认配置文件存在且能被加载",
+      "test_未知字段直接报错而不是静默忽略",
+      "test_配置文件里不许出现账号或密钥字样",
+      "test_核心篮子不含晚上市的标的",
+      "test_现金腿不在交易篮子里",
+      "test_扩展篮子包含核心篮子",
+      "test_篮子里没有重复标的",
+      "test_每只标的都有资产类别与成本假设",
+      "test_未知篮子名报错",
+      "test_核心篮子覆盖多个资产类别"
+    ],
+    "B": [
+      "test_配置往返一致"
+    ]
+  },
+  "stock_market_GLOBAL/tests/test_engine.py": {
+    "A": [
+      "test_调速器乘数按最深的档取值",
+      "test_调速器关掉时乘数恒为1"
+    ],
+    "B": [
+      "test_净值序列完整且无NaN",
+      "test_总仓位从不突破上限",
+      "test_零成本时成本列恒为零",
+      "test_成本随倍数单调上升",
+      "test_无未来函数_把最后一天的信号改掉不影响之前",
+      "test_现金腿在空仓时产生收益",
+      "test_调速器不会永久锁死",
+      "test_影子净值与调速器乘数的关系"
+    ]
+  },
+  "stock_market_GLOBAL/tests/test_signals.py": {
+    "A": [
+      "test_持续上涨的资产趋势分数为正_持续下跌为负",
+      "test_分数被截断在正负一之间",
+      "test_历史不足时没有信号",
+      "test_基准是无风险利率而不是零",
+      "test_两种打分口径都能用且不完全相同",
+      "test_未知打分口径直接报错",
+      "test_空回看窗口直接报错",
+      "test_超额动量等于资产收益减现金收益",
+      "test_ewma波动率对恒定收益趋于零"
+    ],
+    "B": []
+  }
+}
